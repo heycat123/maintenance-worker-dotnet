@@ -1,0 +1,6 @@
+﻿maintenance-worker:
+  build: ../maintenance-worker
+  environment:
+    - RABBITMQ_HOST=rabbitmq
+    - CONNECTION_STRING_A=Host=main-dev-db.cfgeiu64kccb.us-east-2.rds.amazonaws.com;Database=homcentral_shard_a;Username=postgres;Password=Hoerbiger2026!
+    - CONNECTION_STRING_B=Host=main-dev-db.cfgeiu64kccb.us-east-2.rds.amazonaws.com;Database=homcentral_shard_b;Username=postgres;Password=Hoerbiger2026!

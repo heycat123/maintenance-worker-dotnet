@@ -10,12 +10,17 @@ public class Worker : BackgroundService
 {
     private readonly ILogger<Worker> _logger;
     private readonly ConnectionFactory _factory;
+    private readonly IConfiguration _config; 
 
-    public Worker(ILogger<Worker> logger)
+    public Worker(ILogger<Worker> logger, IConfiguration config)
     {
         _logger = logger;
-        // Points to your K8s RabbitMQ Service
-        _factory = new ConnectionFactory { HostName = "rabbitmq-svc" };
+        _config = config;
+
+        // 🚀 Looks for "RABBITMQ_HOST". 
+        // Falls back to "localhost" if nothing is found (local dev).
+        var host = _config["RABBITMQ_HOST"] ?? "localhost";
+        _factory = new ConnectionFactory { HostName = host };
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -50,9 +55,10 @@ public class Worker : BackgroundService
                     propertyId, ticketData?.IssueType);
 
                 // 3. SHARDING LOGIC: If ID starts with 5, go to Shard B
-                string connectionString = propertyId.StartsWith("5") 
-                    ? "Host=postgres-shard-b-svc;Database=maintenance_db_shard_b;Username=postgres;Password=Hoerbiger2026!"
-                    : "Host=postgres-svc;Database=maintenance_db;Username=postgres;Password=Hoerbiger2026!";
+                string connA = _config["CONNECTION_STRING_A"];
+                string connB = _config["CONNECTION_STRING_B"];
+
+                string connectionString = propertyId.StartsWith("5") ? connB : connA;
 
                 _logger.LogInformation("🎯 ROUTING DECISION: {Target}", propertyId.StartsWith("5") ? "Shard B" : "Shard A");
 
