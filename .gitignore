@@ -1,0 +1,12 @@
+﻿[Bb]in/
+[Oo]bj/
+out/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Development.json
+.DS_Store
+Thumbs.db

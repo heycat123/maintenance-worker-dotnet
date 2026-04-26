@@ -1,0 +1,19 @@
+# worker-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maintenance-worker-deployment
+spec:
+  replicas: 1 # We only need one "Fixer" for now
+  selector:
+    matchLabels:
+      app: maintenance-worker
+  template:
+    metadata:
+      labels:
+        app: maintenance-worker
+    spec:
+      containers:
+        - name: dotnet-worker
+          image: maintenance-worker:v14
+          imagePullPolicy: IfNotPresent
